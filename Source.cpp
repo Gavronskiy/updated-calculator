@@ -17,49 +17,52 @@ public:
         memory = start;
     }
 
-    int calculate(int right, char op)
+    Calculator& calculate(const int& value, const char& operation)
     {
-        if (op == '+')
+        if (operation == '+')
         {
-            memory = memory + right;
+            memory = memory + value;
         }
-        else if (op == '-')
+        else if (operation == '-')
         {
-            memory = memory - right;
+            memory = memory - value;
         }
-        else if (op == '*')
+        else if (operation == '*')
         {
-            memory = memory * right;
+            memory = memory * value;
         }
-        else if (op == '/')
+        else if (operation == '/')
         {
-            if (right == 0)
+            if (value == 0)
             {
                 std::cout << "You cannot divide by 0\n";
-                return memory;
+                return *this;
             }
 
-            memory = memory / right;
+            memory = memory / value;
         }
 
-        return memory;
+        return *this;
     }
 
-    int calculate(int left, int right, char op)
+    static int calculate(
+        const int& left,
+        const int& right,
+        const char& operation)
     {
-        if (op == '+')
+        if (operation == '+')
         {
             return left + right;
         }
-        else if (op == '-')
+        else if (operation == '-')
         {
             return left - right;
         }
-        else if (op == '*')
+        else if (operation == '*')
         {
             return left * right;
         }
-        else if (op == '/')
+        else if (operation == '/')
         {
             if (right == 0)
             {
@@ -73,6 +76,11 @@ public:
         return 0;
     }
 
+    int GetCurrentValue() const
+    {
+        return memory;
+    }
+
 private:
     int memory = 0;
 };
@@ -83,19 +91,24 @@ int main()
 
     calc1.setStartValue(999);
 
-    std::cout << calc1.calculate(5, '+') << '\n';
-    std::cout << calc1.calculate(2, '*') << '\n';
-    std::cout << calc1.calculate(8, '-') << '\n';
-    std::cout << calc1.calculate(2, '/') << '\n';
+    calc1
+        .calculate(5, '+')
+        .calculate(2, '*')
+        .calculate(8, '-')
+        .calculate(2, '/');
 
-    std::cout << calc1.calculate(6, 2, '+') << '\n';
-    std::cout << calc1.calculate(15, 5, '-') << '\n';
-    std::cout << calc1.calculate(123, 5, '*') << '\n';
-    std::cout << calc1.calculate(10, 5, '/') << '\n';
+    std::cout << calc1.GetCurrentValue() << '\n';
+
+    std::cout << Calculator::calculate(6, 2, '+') << '\n';
+    std::cout << Calculator::calculate(15, 5, '-') << '\n';
+    std::cout << Calculator::calculate(123, 5, '*') << '\n';
+    std::cout << Calculator::calculate(10, 5, '/') << '\n';
 
     Calculator calc2 = 25;
 
-    std::cout << calc2.calculate(10, '-') << '\n';
+    calc2.calculate(10, '-');
+
+    std::cout << calc2.GetCurrentValue() << '\n';
 
     return 0;
 }
