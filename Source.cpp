@@ -76,6 +76,46 @@ public:
         return 0;
     }
 
+    Calculator& operator+(int value)
+    {
+        return calculate(value, '+');
+    }
+
+    Calculator& operator-(int value)
+    {
+        return calculate(value, '-');
+    }
+
+    Calculator& operator*(int value)
+    {
+        return calculate(value, '*');
+    }
+
+    Calculator& operator/(int value)
+    {
+        return calculate(value, '/');
+    }
+
+    Calculator& operator+=(int value)
+    {
+        return calculate(value, '+');
+    }
+
+    Calculator& operator-=(int value)
+    {
+        return calculate(value, '-');
+    }
+
+    Calculator& operator*=(int value)
+    {
+        return calculate(value, '*');
+    }
+
+    Calculator& operator/=(int value)
+    {
+        return calculate(value, '/');
+    }
+
     int GetCurrentValue() const
     {
         return memory;
@@ -99,16 +139,20 @@ int main()
 
     std::cout << calc1.GetCurrentValue() << '\n';
 
-    std::cout << Calculator::calculate(6, 2, '+') << '\n';
-    std::cout << Calculator::calculate(15, 5, '-') << '\n';
-    std::cout << Calculator::calculate(123, 5, '*') << '\n';
-    std::cout << Calculator::calculate(10, 5, '/') << '\n';
-
     Calculator calc2 = 25;
 
-    calc2.calculate(10, '-');
+    calc2 + 5;
+    calc2 *= 2;
+    calc2 -= 10;
+    calc2 /= 4;
 
     std::cout << calc2.GetCurrentValue() << '\n';
+
+    Calculator obj = 100;
+
+    obj + 5 * 10;
+
+    std::cout << obj.GetCurrentValue() << '\n';
 
     return 0;
 }
